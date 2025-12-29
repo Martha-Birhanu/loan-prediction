@@ -41,7 +41,7 @@
         const credit_score = document.getElementById('credit_score').value;
         const resultDiv = document.getElementById('result');
 
-        if(!age || !income || !credit_score) {
+        if (!age || !income || !credit_score) {
             alert("Please fill in all fields");
             return;
         }
@@ -53,7 +53,8 @@
         };
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/predict', {  // Local backend
+            // Same-origin: backend served by the same FastAPI app
+            const response = await fetch('/predict', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
@@ -63,12 +64,7 @@
 
             resultDiv.style.display = 'block';
             resultDiv.innerText = "Result: " + data.loan_status;
-
-            if(data.loan_status === "Approved") {
-                resultDiv.className = "approved";
-            } else {
-                resultDiv.className = "rejected";
-            }
+            resultDiv.className = data.loan_status === "Approved" ? "approved" : "rejected";
         } catch (error) {
             console.error("Error:", error);
             alert("Could not connect to the backend.");
