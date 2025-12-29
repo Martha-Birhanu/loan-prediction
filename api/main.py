@@ -7,7 +7,6 @@ import os
 
 app = FastAPI()
 
-# Enable CORS so the frontend can talk to us
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -15,10 +14,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Fix the path to find the model inside the /models folder
-# Since main.py is in /api, we go up one level then into /models
+# Load model
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL_PATH = os.path.join(BASE_DIR, "models", "decision_tree_model.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "models", "decision_tree_loan_model.pkl")
 model = joblib.load(MODEL_PATH)
 
 class LoanRequest(BaseModel):
@@ -28,10 +26,11 @@ class LoanRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {"status": "API is running"}
+    return {"status": "API is online"}
 
 @app.post("/predict")
 def predict(request: LoanRequest):
+    # Use standard numpy array instead of a pandas DataFrame to save space
     data = np.array([[request.age, request.income, request.credit_score]])
     prediction = model.predict(data)
     result = "Approved" if int(prediction[0]) == 1 else "Rejected"
