@@ -11,12 +11,13 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
     allow_methods=["*"],
+    allow_credentials=True,
     allow_headers=["*"],
 )
 
 # Load model
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL_PATH = os.path.join(BASE_DIR, "models", "decision_tree_loan_model.pkl")
+MODEL_PATH = os.path.join(BASE_DIR, "models", "decision_tree_model.pkl")
 model = joblib.load(MODEL_PATH)
 
 class LoanRequest(BaseModel):
