@@ -3,7 +3,7 @@
 <head>
     <title>Loan Eligibility Checker</title>
     <style>
-        /* Simple CSS Styling */
+      
         body { font-family: Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
         .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 350px; }
         h2 { text-align: center; color: #333; }
@@ -55,8 +55,8 @@
         };
 
         try {
-            // !!! REPLACE THIS URL WITH YOUR VERCEL BACKEND URL !!!
-            const response = await fetch('https://loan-prediction-backend-iluq-4sdy6mv4m-martha-birhanus-projects.vercel.app/predict', {
+            
+            const response = await fetch('https://loan-prediction-backend-iluq-kgsh8p5cf-martha-birhanus-projects.vercel.app/predict', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
