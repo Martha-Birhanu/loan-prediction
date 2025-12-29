@@ -3,7 +3,6 @@
 <head>
     <title>Loan Eligibility Checker</title>
     <style>
-      
         body { font-family: Arial, sans-serif; background-color: #f4f4f9; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
         .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 350px; }
         h2 { text-align: center; color: #333; }
@@ -42,7 +41,6 @@
         const credit_score = document.getElementById('credit_score').value;
         const resultDiv = document.getElementById('result');
 
-        // Validation
         if(!age || !income || !credit_score) {
             alert("Please fill in all fields");
             return;
@@ -55,8 +53,7 @@
         };
 
         try {
-            
-            const response = await fetch('https://loan-prediction-backend-2x3mlsk71-martha-birhanus-projects.vercel.app/predict', {
+            const response = await fetch('http://127.0.0.1:8000/predict', {  // Local backend
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
@@ -64,7 +61,6 @@
 
             const data = await response.json();
 
-            // Display result
             resultDiv.style.display = 'block';
             resultDiv.innerText = "Result: " + data.loan_status;
 

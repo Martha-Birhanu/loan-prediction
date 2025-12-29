@@ -7,9 +7,10 @@ import os
 
 app = FastAPI()
 
+# Allow frontend requests (local + production)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:3000"],
+    allow_origins=["*"],  # Replace "*" with your Vercel domain in production
     allow_methods=["*"],
     allow_credentials=False,
     allow_headers=["*"],
@@ -31,7 +32,6 @@ def home():
 
 @app.post("/predict")
 def predict(request: LoanRequest):
-    # Use standard numpy array instead of a pandas DataFrame to save space
     data = np.array([[request.age, request.income, request.credit_score]])
     prediction = model.predict(data)
     result = "Approved" if int(prediction[0]) == 1 else "Rejected"
